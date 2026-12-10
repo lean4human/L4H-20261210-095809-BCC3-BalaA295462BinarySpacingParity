@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 0$, let",
+      "id": "index-domain",
+      "lean_fragment": "∀ (n : ℕ), ∃ (m : ℕ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(n)=\\frac{(15n)!\\,(2n)!}{(10n)!\\,(6n)!\\,n!}.$$",
+      "id": "exact-factorial-quotient",
+      "lean_fragment": "def balaA295462Quotient (n : ℕ) : ℚ :=\n  ((Nat.factorial (15 * n) : ℚ) * (Nat.factorial (2 * n) : ℚ)) /\n    ((Nat.factorial (10 * n) : ℚ) * (Nat.factorial (6 * n) : ℚ) *\n      (Nat.factorial n : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(n)$ is a natural number",
+      "id": "natural-witness",
+      "lean_fragment": "∃ (m : ℕ),\n    balaA295462Quotient n = (m : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the least significant binary position to be $0$. The spacing condition is satisfied when there are fewer than two $1$ bits.",
+      "id": "binary-conventions",
+      "lean_fragment": "def balaA295462SpacedBits (n : ℕ) : Prop :=\n  ∀ (i : ℕ) (j : ℕ), i < j →\n    n.testBit i = true → n.testBit j = true → i + 4 ≤ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that it is odd if and only if any two successive $1$ bits in the binary expansion of $n$ have at least three $0$ bits between them. Equivalently, the odd terms are exactly those whose indices belong to OEIS A048718.",
+      "id": "parity-equivalence",
+      "lean_fragment": "def balaA295462SpacedBits (n : ℕ) : Prop :=\n  ∀ (i : ℕ) (j : ℕ), i < j →\n    n.testBit i = true → n.testBit j = true → i + 4 ≤ j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), ∃ (m : ℕ),\n    balaA295462Quotient n = (m : ℚ) ∧ (Odd m ↔ balaA295462SpacedBits n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ca074dd3b008d84caa04c64ced91f5ee8afd88c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target gives the exact rational quotient a natural number witness and expresses both directions of Bala's binary criterion for every natural index.",
+      "credit": "Gheorghe Coserea created the OEIS sequence in 2017. Peter Bala proposed the parity criterion on 23 August 2026 and established the two separately cited divisibility results. TrureTuring supplies the later formal proof with integrality.",
+      "motivation": "The conjecture determines the parity of each exact factorial quotient directly from the positions of the ones in the binary expansion of its index.",
+      "statement": "For each integer $n\\ge 0$, let\n\n$$a(n)=\\frac{(15n)!\\,(2n)!}{(10n)!\\,(6n)!\\,n!}.$$\n\nProve that $a(n)$ is a natural number and that it is odd if and only if any two successive $1$ bits in the binary expansion of $n$ have at least three $0$ bits between them. Equivalently, the odd terms are exactly those whose indices belong to OEIS A048718.",
+      "title": "Peter Bala’s binary spacing conjecture for the parity of OEIS A295462"
+    },
+    "zh": {
+      "contribution": "冻结目标以自然数见证表示有理数域中的精确阶乘商，并对每个自然数下标写出 Bala 二进制判据的两个方向。",
+      "credit": "Gheorghe Coserea 于 2017 年创建该 OEIS 数列。Peter Bala 于 2026 年 8 月 23 日提出奇偶判据，并另行证明两条整除结论。TrureTuring 随后给出含自然数见证的形式化证明。",
+      "motivation": "这一猜想由下标二进制展开中数位为一的位置直接确定阶乘商的奇偶性。",
+      "statement": "对每个整数 $n\\ge 0$，令\n\n$$a(n)=\\frac{(15n)!\\,(2n)!}{(10n)!\\,(6n)!\\,n!}.$$\n\n证明 $a(n)$ 是自然数，且 $a(n)$ 为奇数当且仅当 $n$ 的二进制展开中相继出现的任意两个 $1$ 之间至少有三个 $0$。等价地，奇数项的下标恰好构成 OEIS A048718。",
+      "title": "Peter Bala 关于 OEIS A295462 奇偶性与二进制间隔的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095809-BCC3-BalaA295462BinarySpacingParity",
+  "review_scope": {
+    "boundary_cases": "At n = 0 all five factorials equal one, so the natural witness is one and the empty set of occupied positions satisfies spacing. A singleton occupied position also satisfies spacing.",
+    "correspondence": {
+      "conclusion": "For each natural n the exact quotient equals a natural m, and Odd m is equivalent to the spacing predicate.",
+      "correspondence": "A distance of at least four between each successive occupied pair is equivalent to the same bound for every occupied pair. The source identifies these indices as A048718.",
+      "definitions": "The target uses five natural factorials embedded in ℚ, exact division, a natural witness for the quotient and a distance bound on positions with testBit equal to true.",
+      "hypotheses": "The domain is the set of nonnegative integer indices. The ordered pair and occupied bit conditions occur inside the spacing predicate for each fixed n.",
+      "reviewer": "site-review-eIMpvbARFEX-R6qlH_t7_q5oOg83A5u5j_WwqFU4j-o",
+      "scope": "The target covers the complete A295462 parity conjecture. Bala's divisibility results by 6n+1 and 10n+1 also yield integrality and retain their separate scope and citation.",
+      "source_statement": "OEIS A295462 NAME defines the factorial ratio and OFFSET starts at zero. Bala's dated REFERENCES entry conjectures oddness exactly for indices in A048718, described by the spacing of ones."
+    },
+    "dependencies": "The frozen target imports Mathlib for factorials, rational arithmetic, testBit and Odd. The fixed TrureTuring declaration supplies the proof of the same proposition.",
+    "domains": "The index, witness and bit positions range over ℕ. The factorials and witness are cast to ℚ to form and compare the exact quotient.",
+    "nonvacuity": "Every index requires its natural witness. The support of 17 has positions 0 and 4 and meets the spacing bound exactly. The support of 9 has positions 0 and 3 and fails it.",
+    "preparer": "site-publication-9ca074dd3b008d84caa04c64ced91f5ee8afd88c",
+    "reviewer": "site-review-eIMpvbARFEX-R6qlH_t7_q5oOg83A5u5j_WwqFU4j-o",
+    "source_sha256": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e",
+    "target_digest": "ba75a9cb13e63a7034c671fe175a7777ee9e5eed6d1b6bdd6e63dd3a708956f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A295462, native record #19, REFERENCES (%D), the paragraph beginning “Conjecture: a(n) is odd” in Peter Bala’s contribution dated 23 August 2026. NAME (%N) defines the quotient and OFFSET (%O) begins at 0.",
+    "path": "README.md",
+    "prior_credit": "Gheorghe Coserea created OEIS A295462 in 2017. Peter Bala proposed the parity characterization on 23 August 2026 and proved the two divisibility assertions in his linked note. The TrureTuring theorem BalaA295462Parity.result proves exact integrality and both directions of the parity characterization for all natural indices.",
+    "revision": "9ca074dd3b008d84caa04c64ced91f5ee8afd88c",
+    "sha256": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e"
+  },
+  "source_digest": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e",
+  "sources": {
+    "README.md": {
+      "sha256": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef balaA295462Quotient (n : ℕ) : ℚ :=\n  ((Nat.factorial (15 * n) : ℚ) * (Nat.factorial (2 * n) : ℚ)) /\n    ((Nat.factorial (10 * n) : ℚ) * (Nat.factorial (6 * n) : ℚ) *\n      (Nat.factorial n : ℚ))\n\ndef balaA295462SpacedBits (n : ℕ) : Prop :=\n  ∀ (i : ℕ) (j : ℕ), i < j →\n    n.testBit i = true → n.testBit j = true → i + 4 ≤ j\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), ∃ (m : ℕ),\n    balaA295462Quotient n = (m : ℚ) ∧ (Odd m ↔ balaA295462SpacedBits n)\n",
+    "state": "preparing",
+    "target_digest": "ba75a9cb13e63a7034c671fe175a7777ee9e5eed6d1b6bdd6e63dd3a708956f4"
+  },
+  "target_id": "proposition"
+}

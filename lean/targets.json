@@ -24,6 +24,30 @@
           "value": "这一判据仅凭下标的二进制数字即可确定阶乘商的奇偶性。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 all five factorials equal one, so the natural witness is one and the empty set of occupied positions satisfies spacing. A singleton occupied position also satisfies spacing.",
+        "correspondence": {
+          "conclusion": "For each natural n the exact quotient equals a natural m, and Odd m is equivalent to the spacing predicate.",
+          "correspondence": "A distance of at least four between each successive occupied pair is equivalent to the same bound for every occupied pair. The source identifies these indices as A048718.",
+          "definitions": "The target uses five natural factorials embedded in ℚ, exact division, a natural witness for the quotient and a distance bound on positions with testBit equal to true.",
+          "hypotheses": "The domain is the set of nonnegative integer indices. The ordered pair and occupied bit conditions occur inside the spacing predicate for each fixed n.",
+          "reviewer": "site-review-eIMpvbARFEX-R6qlH_t7_q5oOg83A5u5j_WwqFU4j-o",
+          "scope": "The target covers the complete A295462 parity conjecture. Bala's divisibility results by 6n+1 and 10n+1 also yield integrality and retain their separate scope and citation.",
+          "source_statement": "OEIS A295462 NAME defines the factorial ratio and OFFSET starts at zero. Bala's dated REFERENCES entry conjectures oddness exactly for indices in A048718, described by the spacing of ones."
+        },
+        "dependencies": "The frozen target imports Mathlib for factorials, rational arithmetic, testBit and Odd. The fixed TrureTuring declaration supplies the proof of the same proposition.",
+        "domains": "The index, witness and bit positions range over ℕ. The factorials and witness are cast to ℚ to form and compare the exact quotient.",
+        "evidence": {
+          "audit_sha256": "fb09b06232ab9fddb219acd3c5b59fc349c9ed53bd9736ed56ce174ae42af50a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0788ccdc0816dbeaf52c53d505c363db10d3169f8fd74b939e5396c3ccbc40d7"
+        },
+        "nonvacuity": "Every index requires its natural witness. The support of 17 has positions 0 and 4 and meets the spacing bound exactly. The support of 9 has positions 0 and 3 and fails it.",
+        "preparer": "site-publication-9ca074dd3b008d84caa04c64ced91f5ee8afd88c",
+        "reviewer": "site-review-eIMpvbARFEX-R6qlH_t7_q5oOg83A5u5j_WwqFU4j-o",
+        "source_sha256": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e",
+        "target_digest": "ba75a9cb13e63a7034c671fe175a7777ee9e5eed6d1b6bdd6e63dd3a708956f4"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "9ca074dd3b008d84caa04c64ced91f5ee8afd88c",
         "sha256": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ba75a9cb13e63a7034c671fe175a7777ee9e5eed6d1b6bdd6e63dd3a708956f4"
     }
   }
