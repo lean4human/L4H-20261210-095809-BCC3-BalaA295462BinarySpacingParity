@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is included explicitly. All factorial arguments are zero there and the exact quotient is one.",
+      "clause": "index-domain",
+      "conclusion": "The witness and parity assertion must hold at each natural index, with m chosen after n is fixed.",
+      "definitions": "OEIS OFFSET 0,2 begins the sequence at index zero. The integer notation n ≥ 0 and the Lean naturals range over the same indices.",
+      "dependencies": "The domain is supported by the OEIS offset and the explicit n ≥ 0 wording above the conjecture in Bala's REFERENCES block.",
+      "hypotheses": "Every member of ℕ is an allowed index, including zero and indices having arbitrarily many occupied binary positions.",
+      "nonvacuity": "The index set contains zero, one and every larger natural number, so the statement ranges over the whole sequence.",
+      "quantifiers": "The README's every integer n ≥ 0 is represented by ∀ n : ℕ, with the existence of m nested under this universal quantifier.",
+      "scope_and_credit": "OEIS A295462 fixes the offset and Peter Bala's dated contribution applies the parity criterion to indices of that sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the formula uses 0! in each of its five positions and gives exactly one.",
+      "clause": "exact-factorial-quotient",
+      "conclusion": "The rational value of the entire factorial product ratio is the a(n) of the source and the quotient used by the target.",
+      "definitions": "The numerator factors are (15n)! and (2n)!. The denominator factors are (10n)!, (6n)! and n!, with each natural factorial cast to ℚ.",
+      "dependencies": "The NAME formula in OEIS A295462 fixes the factors and the README assumptions specify exact division in ℚ, reflected by the Lean casts.",
+      "hypotheses": "Natural n makes each argument a natural number and each factorial positive. Hence the denominator product is nonzero for every allowed n.",
+      "nonvacuity": "The equation specifies a value at every allowed n. For instance the OEIS data give a(0) = 1 and a(1) = 1001.",
+      "quantifiers": "The defining expression applies to each natural index n from the universal quantifier in the target.",
+      "scope_and_credit": "The quotient describes Gheorghe Coserea's A295462 sequence. Bala's later parity assertion concerns this same exact ratio.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the exact rational value is one, giving m = 1. The same existential formulation applies at all later indices.",
+      "clause": "natural-witness",
+      "conclusion": "The quotient belongs to the natural numbers, so its oddness is the well-defined predicate Odd applied to m.",
+      "definitions": "The equality balaA295462Quotient n = (m : ℚ) expresses natural realization of the exact rational value. The natural cast is injective.",
+      "dependencies": "The OEIS entry presents an integer sequence and records two stronger divisibility facts. Exact equality in ℚ expresses the integrality needed by the parity statement.",
+      "hypotheses": "The witness is required for every n in the source domain. The existential claim itself supplies the required integrality.",
+      "nonvacuity": "This equality requires actual integrality at each index. A fractional rational value would have no such natural witness.",
+      "quantifiers": "For every natural n there is a natural m, and the rational equality and the parity equivalence concern the same witness m.",
+      "scope_and_credit": "The explicit witness clarifies the sequence premise in the formal statement. Bala's two divisibility results have their own source note and scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty support at zero and all singleton supports satisfy spacing because they have no ordered pair of distinct occupied positions.",
+      "clause": "binary-conventions",
+      "conclusion": "Each occupied ordered pair must satisfy i + 4 ≤ j. For consecutive occupied positions, this means at least three intervening positions of value zero.",
+      "definitions": "The zero-based bit positions are those of Nat.testBit, so position zero is the least significant bit and the value true represents a one.",
+      "dependencies": "The frozen assumptions state the bit conventions. The spacing definition uses Mathlib's natural number testBit and the usual ordering of positions.",
+      "hypotheses": "The distance inequality is required for an ordered pair only when both positions have testBit equal to true.",
+      "nonvacuity": "The pair (0, 4) in 17 meets the bound exactly. The pair (0, 3) in 9 violates it and shows the predicate distinguishes indices.",
+      "quantifiers": "For a given n the spacing condition quantifies over both positions i and j in ℕ, ordered by i < j.",
+      "scope_and_credit": "The bit distance definition formalizes Peter Bala's spacing convention for A295462. A048718 names the same class of indices in the original entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the witness one is odd and the empty support satisfies spacing. At n = 17 the pair of occupied positions attains the spacing threshold.",
+      "clause": "parity-equivalence",
+      "conclusion": "The ↔ requires oddness to imply spacing and spacing to imply oddness. The source describes the spacing class by membership in OEIS A048718.",
+      "definitions": "Odd m is ordinary natural number oddness. Bounds j − i ≥ 4 for consecutive ones are equivalent to the all-pairs bounds because distances across successive gaps add.",
+      "dependencies": "The original dated REFERENCES paragraph supplies the exact iff and the A048718 alias. The Lean predicate spells out the binary criterion used in that alias.",
+      "hypotheses": "The same rational equality fixes m throughout the equivalence. Each occupied pair uses i < j and testBit equal to true at both positions.",
+      "nonvacuity": "The source data include a(0) = 1 and a(3) = 8452632980. The former is odd with empty support and the latter is even with adjacent occupied positions.",
+      "quantifiers": "For every n : ℕ the equivalence is attached to a natural witness m. The right side quantifies over all occupied ordered pairs of bit positions.",
+      "scope_and_credit": "Bala stated the full parity equivalence on 23 August 2026. The later TrureTuring result proves this equivalence and natural realization for the complete sequence.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0788ccdc0816dbeaf52c53d505c363db10d3169f8fd74b939e5396c3ccbc40d7",
+  "repository": "lean4human/L4H-20261210-095809-BCC3-BalaA295462BinarySpacingParity",
+  "reviewer_operation": "site-review-eIMpvbARFEX-R6qlH_t7_q5oOg83A5u5j_WwqFU4j-o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README's Original statement and Definitions and assumptions are covered by the natural index domain, exact factorial ratio, natural realization, binary position conventions and both directions of the parity criterion. All five clauses have verbatim anchors in the frozen README and Target.lean. The OEIS NAME, OFFSET and dated REFERENCES block support the same ratio, full domain and equivalence. A048718 is the source's name for the spacing class. The two divisibilities are separate results recorded above the conjecture and in the cited note.",
+  "source_digest": "46e5a7fd67ce538bcc0eb35d000500ff9c79a3096bf7608c5e0effcd08f3860e",
+  "target_id": "proposition"
+}
